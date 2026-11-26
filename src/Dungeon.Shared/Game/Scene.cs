@@ -4,6 +4,15 @@
 
 using System.Runtime.InteropServices;
 using DrawnUi.Draw.Meshes;
+// SkiaSharp 4.159+ (.NET 11) has its own SKMesh types: these pick DrawnUI's, which draw with Skia's SkMesh on the GPU and in C# on the CPU
+using SKMesh = DrawnUi.Draw.Meshes.SKMesh;
+using SKMeshMode = DrawnUi.Draw.Meshes.SKMeshMode;
+using SKMeshSpecification = DrawnUi.Draw.Meshes.SKMeshSpecification;
+using SKMeshSpecificationAttribute = DrawnUi.Draw.Meshes.SKMeshSpecificationAttribute;
+using SKMeshSpecificationAttributeType = DrawnUi.Draw.Meshes.SKMeshSpecificationAttributeType;
+using SKMeshSpecificationVarying = DrawnUi.Draw.Meshes.SKMeshSpecificationVarying;
+using SKMeshSpecificationVaryingType = DrawnUi.Draw.Meshes.SKMeshSpecificationVaryingType;
+using SKMeshVertexBuffer = DrawnUi.Draw.Meshes.SKMeshVertexBuffer;
 
 namespace DungeonRun;
 
