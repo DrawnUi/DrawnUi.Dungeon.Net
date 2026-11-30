@@ -50,6 +50,21 @@ if ($Head -eq 'Web') {
     [IO.File]::WriteAllText($index, ($text -replace '(\s*)(<script type="module")', "`$1$map`$1`$2"))
     Remove-Item "$index.br", "$index.gz" -ErrorAction SilentlyContinue
 }
+if ($Head -eq 'Blazor') {
+    # .NET keeps the name of _framework/dotnet.<hash>.js when only the list of app files inside it changes, so a
+    # returning visitor ran the previous build: the file is renamed after its content and index.html follows.
+    $index = Join-Path $site 'index.html'
+    $text = [IO.File]::ReadAllText($index)
+    foreach ($file in Get-ChildItem (Join-Path $site '_framework') -Filter 'dotnet.*.js' | Where-Object { $_.Name -match '^dotnet\.[a-z0-9]+\.js$' }) {
+        $stamped = $file.Name -replace '\.js$', ".$(Hash $file.FullName).js"
+        Rename-Item $file.FullName $stamped
+        Remove-Item "$($file.FullName).br", "$($file.FullName).gz" -ErrorAction SilentlyContinue
+        $text = $text.Replace($file.Name, $stamped)
+        Write-Host "stamped $($file.Name) -> $stamped"
+    }
+    [IO.File]::WriteAllText($index, $text)
+    Remove-Item "$index.br", "$index.gz" -ErrorAction SilentlyContinue
+}
 
 # The page and the unhashed entry scripts are revalidated on every load.
 @"
